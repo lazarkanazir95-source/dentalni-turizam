@@ -698,7 +698,10 @@ btn.disabled=true;btn.textContent=T[0];
 fetch("https://formsubmit.co/ajax/lazar.kanazir95@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fd})
 .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status)}))
 .then(()=>{$("f-ok").textContent=w.okm.replace("{n}",n).replace("{m}",m);$("f-ok").hidden=false;$("f").reset();renderBk();estimate()})
-.catch(()=>{$("f-err").textContent=T[1];$("f-err").hidden=false})
+.catch(()=>{
+const body=[...fd.entries()].filter(([k,v])=>k[0]!=="_"&&typeof v==="string").map(([k,v])=>`${k}: ${v}`).join("\n");
+const href=`mailto:lazar.kanazir95@gmail.com?subject=${encodeURIComponent(`Anfrage: ${n}`)}&body=${encodeURIComponent(body)}`;
+$("f-err").innerHTML=`${esc(T[1])} <a href="${esc(href)}">✉ E-Mail</a>`;$("f-err").hidden=false})
 .finally(()=>{btn.disabled=false;btn.textContent=label});
 });
 }

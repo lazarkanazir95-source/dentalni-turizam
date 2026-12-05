@@ -599,7 +599,37 @@ else if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))err=w.e2;
 else if(!$("o-ok").checked)err=w.e3;
 $("f-err").textContent=err;$("f-err").hidden=!err;$("f-ok").hidden=true;
 if(err)return;
-$("f-ok").textContent=w.okm.replace("{n}",n).replace("{m}",m);$("f-ok").hidden=false;
+const T={de:["Wird gesendet …","Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder rufen Sie uns an."],fr:["Envoi en cours …","L’envoi a échoué. Veuillez réessayer ou nous appeler."],it:["Invio in corso …","Invio non riuscito. Riprovi o ci chiami."],en:["Sending …","Sending failed. Please try again or call us."]}[lg];
+const btn=$("f").querySelector("[type=submit]"),label=btn.textContent;
+const idx=id=>$(id).selectedIndex,picked=id=>[...document.querySelectorAll(`#${id} input:checked`)].map(x=>+x.value);
+const E=W.en,pi=idx("o-pk"),ai=idx("o-air");
+const fd=new FormData();
+fd.append("_subject",`Nova porudžbina sa sajta: ${n}`);
+fd.append("_template","table");
+fd.append("_captcha","false");
+fd.append("_replyto",m);
+fd.append("Ime i prezime",n);
+fd.append("Email",m);
+fd.append("Telefon / WhatsApp",$("o-tel").value.trim()||"–");
+fd.append("Kanton",$("o-can").value.trim()||"–");
+fd.append("Tretmani",picked("o-svc").map(i=>i<V.length?V[i].en[0]:E.other).join(", "));
+fd.append("Broj zuba",$("o-teeth").value||"–");
+fd.append("Paket",pi>0?`${PK[pi-1].n.en}: ${PK[pi-1].d.en}`:E.none);
+fd.append("Aerodrom",ai<AIR.en.length?AIR.en[ai]:E.own);
+fd.append("Datum dolaska",$("o-date").value||"–");
+fd.append("Broj putnika",$("o-pax").value);
+fd.append("Hotel",[E.h3,E.h4,E.h0][idx("o-hotel")]);
+fd.append("Izleti",picked("o-ex").map(i=>EX[i].n.en).join(", ")||"–");
+fd.append("Procena",`${$("est").textContent} (${$("estd").textContent})`);
+fd.append("Poruka",$("o-msg").value.trim()||"–");
+fd.append("Jezik sajta",lg.toUpperCase());
+[...$("o-file").files].slice(0,5).forEach((x,i)=>fd.append(`attachment${i+1}`,x,x.name));
+btn.disabled=true;btn.textContent=T[0];
+fetch("https://formsubmit.co/ajax/lazar.kanazir95@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fd})
+.then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status)}))
+.then(()=>{$("f-ok").textContent=w.okm.replace("{n}",n).replace("{m}",m);$("f-ok").hidden=false;$("f").reset();renderBk();estimate()})
+.catch(()=>{$("f-err").textContent=T[1];$("f-err").hidden=false})
+.finally(()=>{btn.disabled=false;btn.textContent=label});
 });
 }
 </script>

@@ -11,6 +11,7 @@
 /* Clean scheduling-product look: white ground, gold #C9A86A accents, rounded cards, soft shadows, generous spacing */
 :root{color-scheme:light;--bg:#ffffff;--ink:#1f1b14;--mut:#6b6355;--line:#ece4d4;--gold:#C9A86A;--gold-d:#8a6b30;--gold-dd:#6f5524;--tint:#fbf7ef;--tint2:#f5ecda;--err:#b3261e;--r:20px;--sh:0 1px 2px rgba(60,45,15,.06),0 12px 40px rgba(60,45,15,.09)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;margin:0}
@@ -175,6 +176,20 @@ header.sc{border-bottom-color:var(--line)}
 .vq .who{display:flex;align-items:center;gap:12px;margin-top:auto}
 .vq .av{width:40px;height:40px;border-radius:50%;background:var(--tint2);border:2px dashed var(--gold)}
 
+/* transparency */
+.agn{margin-top:22px;padding:12px 16px;border-radius:14px;background:var(--tint);border:1px solid var(--line);font-size:14.5px;color:var(--mut);max-width:56ch}
+.agn a{color:var(--gold-dd)}
+.trans{padding-top:0}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:52px}
+.tc{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fff;display:grid;gap:12px;align-content:start}
+.tc .tn{width:40px;height:40px;border-radius:12px;background:var(--tint2);color:var(--gold-dd);display:grid;place-items:center;font-weight:800}
+.tc p{color:var(--mut);font-size:15.5px}
+.tc dl{margin:0;display:grid;gap:4px}
+.tc dt{font-size:13px;color:var(--mut);font-weight:600;margin-top:6px}
+.tc dd{margin:0;font-weight:700}
+.fcl{font-size:13.5px}
+@media(max-width:960px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+
 /* faq */
 .faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,6vw,88px);align-items:start}
 .faq-l p{color:var(--mut);margin-top:16px}
@@ -196,7 +211,8 @@ details p{color:var(--mut);padding:0 24px 22px}
 .est{background:var(--tint);border-radius:16px;padding:18px 20px}
 .est .big{color:var(--gold-dd);margin:4px 0}
 .direct{display:grid;gap:8px;font-weight:700;font-size:15px}
-.direct span{display:flex;gap:10px;align-items:center}
+.direct a{display:flex;gap:10px;align-items:center;text-decoration:none;overflow-wrap:anywhere}
+.direct a:hover{color:var(--gold-d)}
 .direct i{font-style:normal;width:32px;height:32px;border-radius:10px;background:var(--tint);display:grid;place-items:center;color:var(--gold-d)}
 @media(min-width:961px){.side{position:sticky;top:96px;align-self:start}}
 form{padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
@@ -254,9 +270,10 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 <div class="wrap">
 <div>
 <h1 data-i="h1">Neue Zähne in Belgrad, bis zu 80&nbsp;% günstiger als in der Schweiz</h1>
-<p class="lede" data-i="lead">Implantate, Kronen und Prothesen aus unserem eigenen zahntechnischen Labor. Direktflug ab Zürich, Genf oder Basel. Flug, Hotel, Transfer und Ausflüge buchen Sie bei uns als ein Paket.</p>
+<p class="lede" data-i="lead">Implantate, Kronen und Prothesen in einer Belgrader Zahnklinik mit eigenem zahntechnischem Labor. Direktflug ab Zürich, Genf oder Basel. Wir organisieren Flug, Hotel, Transfer und Ausflüge als ein Paket.</p>
 <div class="acts"><a class="btn pri" href="#bestellen" data-i="cta1">Paket bestellen</a><a class="btn sec" href="#pakete" data-i="cta2">Pakete ansehen</a></div>
-<ul class="checks"><li><span><b>48 h</b> <span data-i="f1">bis zur Offerte</span></span></li><li><span><b data-i="f2b">Labor</b> <span data-i="f2">im eigenen Haus</span></span></li><li><span><b>&lt; 2 h</b> <span data-i="f3">Flugzeit</span></span></li></ul>
+<p class="agn"><span data-i="tn">Wir sind eine Vermittlungsagentur und erbringen selbst keine zahnmedizinischen Leistungen.</span> <a href="#transparenz" data-i="tm">Klinik und Verantwortung</a></p>
+<ul class="checks"><li><span><b>48 h</b> <span data-i="f1">bis zur Offerte</span></span></li><li><span><b data-i="f2b">Labor</b> <span data-i="f2">in der Klinik</span></span></li><li><span><b>&lt; 2 h</b> <span data-i="f3">Flugzeit</span></span></li></ul>
 </div>
 <div class="book" id="book">
 <div class="bl">
@@ -304,12 +321,12 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 <div class="wrap">
 <div class="ph">
 <img src="img/klinika.jpg" width="2000" height="1500" loading="lazy" alt="Zahnarzt im Gespräch mit einer lächelnden Patientin im hellen Behandlungsraum">
-<div class="float"><span class="ic">✓</span><span><b data-i="f2b">Labor</b><span class="sm" data-i="f2">im eigenen Haus</span></span></div>
+<div class="float"><span class="ic">✓</span><span><b data-i="f2b">Labor</b><span class="sm" data-i="f2">in der Klinik</span></span></div>
 </div>
 <div>
 <span class="badge" data-i="nav3">Leistungen</span>
-<h2 data-i="lh">Zahnersatz aus unserem eigenen Labor</h2>
-<p class="lede" data-i="lp">Weil wir Kronen, Brücken und Prothesen selbst herstellen, zahlen Sie keinen Zwischenhändler. Der Zahntechniker ist im Haus, Anpassungen sind oft am selben Tag möglich.</p>
+<h2 data-i="lh">Zahnersatz aus dem Labor der Klinik</h2>
+<p class="lede" data-i="lp">Die Partnerklinik stellt Kronen, Brücken und Prothesen im eigenen Labor her, ohne externes Labor dazwischen. Der Zahntechniker ist im Haus, Anpassungen sind oft am selben Tag möglich.</p>
 <div class="svcs" id="svcs"></div>
 </div>
 </div>
@@ -343,6 +360,19 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 </div>
 </section>
 
+<section class="trans" id="transparenz">
+<div class="wrap">
+<div class="center"><span class="badge" data-i="tb">Transparenz</span><h2 data-i="th">Wer was macht und wer wofür verantwortlich ist</h2><p class="lede" data-i="tp">Damit Sie vor der Reise genau wissen, mit wem Sie es zu tun haben.</p></div>
+<div class="tgrid">
+<div class="tc"><span class="tn">1</span><h3 data-i="t1h">Wir sind eine Agentur</h3><p data-i="t1p">Wir organisieren und vermitteln: Offerte der Klinik, Flug, Hotel, Transfers, Ausflüge und persönliche Begleitung in Belgrad. Wir führen keine zahnärztlichen Behandlungen durch.</p><p class="sm"><b data-c="agency"></b><br><a href="impressum.html">Impressum</a></p></div>
+<div class="tc"><span class="tn">2</span><h3 data-i="t2h">Die behandelnde Klinik</h3>
+<p class="clnone" data-i="t2n">Die Behandlungen führt eine lizenzierte Partnerklinik in Belgrad in eigener fachlicher Verantwortung durch. Name und Bewilligung der Klinik teilen wir Ihnen vor Vertragsabschluss mit.</p>
+<dl class="clinfo"><dt data-i="t2a">Name</dt><dd data-c="name"></dd><dt data-i="t2b">Adresse</dt><dd data-c="address"></dd><dt data-i="t2c">Bewilligung des Gesundheitsministeriums Serbiens, Nr.</dt><dd data-c="license"></dd></dl></div>
+<div class="tc"><span class="tn">3</span><h3 data-i="t3h">Vertrag und Verantwortung</h3><p data-i="t3p">Den Behandlungsvertrag schliessen Sie direkt mit der Klinik ab. Die Klinik ist für die Behandlung verantwortlich, auch für Komplikationen und Garantie. Reklamationen melden Sie uns: Wir leiten sie an die Klinik weiter und begleiten Sie bis zur Lösung. Für Flug, Hotel, Transfers und Ausflüge ist die Agentur Ihr Vertragspartner.</p></div>
+</div>
+</div>
+</section>
+
 <section class="faq" id="faq" style="padding-top:0">
 <div class="wrap">
 <div class="faq-l"><span class="badge" data-i="nav5">Fragen</span><h2 data-i="fh">Häufige Fragen</h2></div>
@@ -356,9 +386,9 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 <div class="oc">
 <div class="side">
 <div class="bhead"><svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><rect width="32" height="32" rx="9" fill="#C9A86A"/><path d="M10 9c-3 0-4 3-3.5 6.5.4 3 1.4 4.5 2 8.5.3 1.4 2 1.3 2.3 0 .5-2.5 1-4.5 2.2-4.5h2c1.2 0 1.7 2 2.2 4.5.3 1.3 2 1.4 2.3 0 .6-4 1.6-5.5 2-8.5C26 12 25 9 22 9c-2.2 0-3.6 1.4-6 1.4S12.2 9 10 9z" fill="#fff"/></svg>Muster Dental</div>
-<p data-i="op">Wählen Sie Behandlung, Paket und Reisedaten. Wir prüfen Ihre Angaben und senden innert 48 Stunden eine verbindliche Offerte. Bezahlt wird erst, wenn Sie die Offerte bestätigen.</p>
+<p data-i="op">Wählen Sie Behandlung, Paket und Reisedaten. Wir leiten Ihre Angaben an die Klinik weiter und senden Ihnen innert 48 Stunden ihre verbindliche Offerte. Bezahlt wird erst, wenn Sie die Offerte bestätigen.</p>
 <div class="est"><div class="sm" data-i="oe">Ihre Schätzung</div><div class="big" id="est">–</div><div class="sm" id="estd"></div></div>
-<div class="direct"><span><i>☏</i>+381 11 555 0147</span><span><i>@</i>info@muster-dental.example</span></div>
+<div class="direct"><a href="tel:+381600113335"><i>☏</i>+381 60 011 3335</a><a href="tel:+41791735213"><i>☏</i>+41 79 173 52 13</a><a href="mailto:lazar.kanazir95@gmail.com"><i>@</i>lazar.kanazir95@gmail.com</a></div>
 </div>
 <form id="f" novalidate>
 <fieldset><legend><span data-i="o1">Welche Behandlung brauchen Sie?</span> <span class="req">*</span></legend><div class="chips" id="o-svc"></div></fieldset>
@@ -375,7 +405,7 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 <label><span data-i="ft">Telefon / WhatsApp</span><input id="o-tel" type="tel" autocomplete="tel"></label>
 <label><span data-i="oc">Wohnkanton</span><input id="o-can" autocomplete="address-level1"></label>
 <label class="full"><span data-i="fm">Ihre Nachricht</span><textarea id="o-msg"></textarea></label>
-<label class="cb full"><input type="checkbox" id="o-ok"><span><span data-i="oa">Ich bin einverstanden, dass meine Angaben zur Erstellung der Offerte verwendet werden.</span> <span class="req">*</span></span></label>
+<label class="cb full"><input type="checkbox" id="o-ok"><span><span data-i="oa">Ich bin einverstanden, dass meine Angaben zur Erstellung der Offerte verwendet und dafür an die behandelnde Klinik weitergegeben werden.</span> <span class="req">*</span></span></label>
 <p class="err" id="f-err" hidden></p>
 <div class="full"><button class="btn pri" type="submit" data-i="fb">Bestellung unverbindlich senden</button></div>
 <p class="ok" id="f-ok" hidden></p>
@@ -388,11 +418,11 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 <footer>
 <div class="wrap">
 <div class="fgrid">
-<div><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#C9A86A"/><path d="M10 9c-3 0-4 3-3.5 6.5.4 3 1.4 4.5 2 8.5.3 1.4 2 1.3 2.3 0 .5-2.5 1-4.5 2.2-4.5h2c1.2 0 1.7 2 2.2 4.5.3 1.3 2 1.4 2.3 0 .6-4 1.6-5.5 2-8.5C26 12 25 9 22 9c-2.2 0-3.6 1.4-6 1.4S12.2 9 10 9z" fill="#fff"/></svg>Muster Dental</a><p data-i="ft1">Zahnmedizin und Zahntechnik, Belgrad, Serbien</p></div>
+<div><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#C9A86A"/><path d="M10 9c-3 0-4 3-3.5 6.5.4 3 1.4 4.5 2 8.5.3 1.4 2 1.3 2.3 0 .5-2.5 1-4.5 2.2-4.5h2c1.2 0 1.7 2 2.2 4.5.3 1.3 2 1.4 2.3 0 .6-4 1.6-5.5 2-8.5C26 12 25 9 22 9c-2.2 0-3.6 1.4-6 1.4S12.2 9 10 9z" fill="#fff"/></svg>Muster Dental</a><p data-i="ft1">Agentur für Zahnbehandlungen in Belgrad, Serbien</p><p class="fcl clnone" data-i="t2n">Die Behandlungen führt eine lizenzierte Partnerklinik in Belgrad in eigener fachlicher Verantwortung durch. Name und Bewilligung der Klinik teilen wir Ihnen vor Vertragsabschluss mit.</p><p class="fcl clinfo"><span data-i="ft3">Behandlung durch:</span> <b data-c="name"></b>, <span data-c="address"></span>, <span data-i="t2c">Bewilligung des Gesundheitsministeriums Serbiens, Nr.</span> <span data-c="license"></span></p></div>
 <div><a href="#preise" data-i="nav1">Preise</a><a href="#pakete" data-i="nav6">Pakete</a><a href="#ablauf" data-i="nav2">Ablauf</a><a href="#leistungen" data-i="nav3">Leistungen</a><a href="#faq" data-i="nav5">Fragen</a></div>
-<div><a href="tel:+381115550147">+381 11 555 0147</a><a href="mailto:info@muster-dental.example">info@muster-dental.example</a><a class="btn pri" href="#bestellen" data-i="navcta" style="display:inline-flex;margin-top:8px;color:#fff">Jetzt bestellen</a></div>
+<div><a href="tel:+381600113335">+381 60 011 3335</a><a href="tel:+41791735213">+41 79 173 52 13</a><a href="mailto:lazar.kanazir95@gmail.com">lazar.kanazir95@gmail.com</a><a class="btn pri" href="#bestellen" data-i="navcta" style="display:inline-flex;margin-top:8px;color:#fff">Jetzt bestellen</a></div>
 </div>
-<div class="legal"><span data-i="ft2">Beispielinhalt: Name, Kontaktdaten, Preise und Patientenstimmen sind Platzhalter.</span><span>© Muster Dental</span></div>
+<div class="legal"><span data-i="ft2">Beispielinhalt: Preise und Patientenstimmen sind Platzhalter.</span><span><a href="impressum.html" data-i="imp">Impressum</a> · © Muster Dental</span></div>
 </div>
 </footer>
 
@@ -401,36 +431,38 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 const L={
 fr:{nav1:"Prix",nav6:"Forfaits",nav2:"Déroulement",nav3:"Soins",nav5:"Questions",navcta:"Commander",
 h1:"De nouvelles dents à Belgrade, jusqu’à 80 % moins cher qu’en Suisse",
-lead:"Implants, couronnes et prothèses fabriqués dans notre propre laboratoire dentaire. Vol direct depuis Zurich, Genève ou Bâle. Vol, hôtel, transferts et excursions réunis dans un seul forfait.",
-cta1:"Commander un forfait",cta2:"Voir les forfaits",f1:"jusqu’au devis",f2b:"Labo",f2:"sur place",f3:"de vol",
+lead:"Implants, couronnes et prothèses dans une clinique dentaire de Belgrade dotée de son propre laboratoire. Vol direct depuis Zurich, Genève ou Bâle. Nous organisons vol, hôtel, transferts et excursions en un seul forfait.",
+tn:"Nous sommes une agence d’intermédiation et ne fournissons nous-mêmes aucun soin dentaire.",tm:"Clinique et responsabilités",t2n:"Les soins sont réalisés par une clinique partenaire agréée à Belgrade, sous sa propre responsabilité professionnelle. Nous vous communiquons le nom et l’autorisation de la clinique avant la conclusion du contrat.",imp:"Mentions légales",tb:"Transparence",th:"Qui fait quoi et qui est responsable de quoi",tp:"Pour que vous sachiez avant le départ à qui vous avez affaire.",t1h:"Nous sommes une agence",t1p:"Nous organisons et mettons en relation : devis de la clinique, vol, hôtel, transferts, excursions et accompagnement à Belgrade. Nous ne pratiquons aucun soin dentaire.",t2h:"La clinique traitante",t2a:"Nom",t2b:"Adresse",t2c:"Autorisation du ministère serbe de la Santé n°",t3h:"Contrat et responsabilité",t3p:"Vous concluez le contrat de soins directement avec la clinique. La clinique est responsable du traitement, y compris des complications et de la garantie. Adressez-nous vos réclamations : nous les transmettons à la clinique et vous accompagnons jusqu’à leur règlement. Pour le vol, l’hôtel, les transferts et les excursions, votre partenaire contractuel est l’agence.",ft3:"Soins assurés par :",
+cta1:"Commander un forfait",cta2:"Voir les forfaits",f1:"jusqu’au devis",f2b:"Labo",f2:"dans la clinique",f3:"de vol",
 p1:"Vol direct, moins de 2 heures",p2:"Zurich · Genève · Bâle vers Belgrade",p3:"Implant avec couronne",p4:"dès 650 €",p5:"Suisse : dès 3200 €",
 ph:"Ce que vous économisez par rapport à la Suisse",pp:"Prix indicatifs par dent, en euros. Vous recevez le prix exact par écrit dans votre devis personnel, sans frais cachés.",
 lch:"Suisse",lbg:"Belgrade",pn:"Économie calculée sur la moyenne des fourchettes de prix.",
 kh:"Forfaits soins, vol et hôtel",kp:"Tout d’un seul interlocuteur : traitement, vol aller-retour depuis la Suisse, hôtel, transferts et accompagnement à Belgrade. Ajoutez des excursions à votre guise.",
 xh:"Excursions facultatives à Belgrade et alentour",xn:"Prix des forfaits calculés avec des valeurs indicatives pour le traitement, le vol (env. 250 € aller-retour) et l’hôtel (env. 70 € la nuit). Le prix ferme figure dans votre devis.",
 sh:"Le déroulement de votre traitement",sp:"Avant de partir, vous savez ce qui sera fait, combien de temps cela prend et ce que cela coûte.",
-lh:"Vos prothèses fabriquées dans notre laboratoire",lp:"Comme nous fabriquons nous-mêmes couronnes, bridges et prothèses, vous ne payez aucun intermédiaire. Le prothésiste est sur place, les ajustements se font souvent le jour même.",
+lh:"Vos prothèses fabriquées dans le laboratoire de la clinique",lp:"La clinique partenaire fabrique couronnes, bridges et prothèses dans son propre laboratoire, sans laboratoire externe. Le prothésiste est sur place, les ajustements se font souvent le jour même.",
 vh:"L’avis de nos patients suisses",vp:"Ici paraîtront de vrais avis de nos patientes et patients, publiés avec leur accord.",v1:"Emplacement pour le premier avis : prénom, lieu et traitement.",v1b:"Emplacement pour un deuxième avis.",v1c:"Emplacement pour un troisième avis ou un lien vers les avis Google.",
-fh:"Questions fréquentes",oh:"Commander soins et voyage",op:"Choisissez le traitement, le forfait et les dates. Nous vérifions vos indications et envoyons un devis ferme sous 48 heures. Vous ne payez qu’après avoir confirmé le devis.",oe:"Votre estimation",
+fh:"Questions fréquentes",oh:"Commander soins et voyage",op:"Choisissez le traitement, le forfait et les dates. Nous transmettons vos indications à la clinique et vous envoyons son devis ferme sous 48 heures. Vous ne payez qu’après avoir confirmé le devis.",oe:"Votre estimation",
 o1:"De quel traitement avez-vous besoin ?",o2:"Nombre de dents concernées (si connu)",o3:"Forfait",o4:"Aéroport de départ",o5:"Date d’arrivée souhaitée",o6:"Voyageurs",o7:"Hôtel",o8:"Excursions (facultatif)",o9:"Radiographie ou photos (facultatif)",
-fn:"Prénom et nom",fe:"E-mail",ft:"Téléphone / WhatsApp",oc:"Canton de domicile",fm:"Votre message",oa:"J’accepte que mes données soient utilisées pour établir le devis.",fb:"Envoyer la commande sans engagement",
-ft1:"Médecine dentaire et prothèse dentaire, Belgrade, Serbie",ft2:"Contenu d’exemple : nom, coordonnées, prix et avis sont provisoires."},
+fn:"Prénom et nom",fe:"E-mail",ft:"Téléphone / WhatsApp",oc:"Canton de domicile",fm:"Votre message",oa:"J’accepte que mes données soient utilisées pour établir le devis et transmises à cette fin à la clinique traitante.",fb:"Envoyer la commande sans engagement",
+ft1:"Agence de soins dentaires à Belgrade, Serbie",ft2:"Contenu d’exemple : les prix et les avis sont provisoires."},
 it:{nav1:"Prezzi",nav6:"Pacchetti",nav2:"Come funziona",nav3:"Trattamenti",nav5:"Domande",navcta:"Ordina ora",
 h1:"Denti nuovi a Belgrado, fino all’80 % in meno che in Svizzera",
-lead:"Impianti, corone e protesi realizzati nel nostro laboratorio odontotecnico. Volo diretto da Zurigo, Ginevra o Basilea. Volo, hotel, transfer ed escursioni in un unico pacchetto.",
-cta1:"Ordina un pacchetto",cta2:"Vedi i pacchetti",f1:"per il preventivo",f2b:"Lab",f2:"interno",f3:"di volo",
+lead:"Impianti, corone e protesi in una clinica dentale di Belgrado con laboratorio odontotecnico interno. Volo diretto da Zurigo, Ginevra o Basilea. Organizziamo volo, hotel, transfer ed escursioni in un unico pacchetto.",
+tn:"Siamo un’agenzia di intermediazione e non forniamo direttamente prestazioni odontoiatriche.",tm:"Clinica e responsabilità",t2n:"I trattamenti sono eseguiti da una clinica partner autorizzata a Belgrado, sotto la propria responsabilità professionale. Nome e autorizzazione della clinica le vengono comunicati prima della conclusione del contratto.",imp:"Note legali",tb:"Trasparenza",th:"Chi fa cosa e chi risponde di cosa",tp:"Perché sappia prima di partire con chi ha a che fare.",t1h:"Siamo un’agenzia",t1p:"Organizziamo e facciamo da intermediari: preventivo della clinica, volo, hotel, transfer, escursioni e assistenza a Belgrado. Non eseguiamo cure dentali.",t2h:"La clinica curante",t2a:"Nome",t2b:"Indirizzo",t2c:"Autorizzazione del Ministero della Salute serbo n.",t3h:"Contratto e responsabilità",t3p:"Il contratto di cura lo stipula direttamente con la clinica. La clinica è responsabile del trattamento, comprese complicazioni e garanzia. I reclami li segnala a noi: li inoltriamo alla clinica e la seguiamo fino alla soluzione. Per volo, hotel, transfer ed escursioni il suo partner contrattuale è l’agenzia.",ft3:"Cure prestate da:",
+cta1:"Ordina un pacchetto",cta2:"Vedi i pacchetti",f1:"per il preventivo",f2b:"Lab",f2:"in clinica",f3:"di volo",
 p1:"Volo diretto, meno di 2 ore",p2:"Zurigo · Ginevra · Basilea per Belgrado",p3:"Impianto con corona",p4:"da 650 €",p5:"Svizzera: da 3200 €",
 ph:"Quanto risparmia rispetto alla Svizzera",pp:"Prezzi indicativi per dente, in euro. Il prezzo esatto lo riceve per iscritto nel suo preventivo personale, senza costi nascosti.",
 lch:"Svizzera",lbg:"Belgrado",pn:"Risparmio calcolato sulla media delle fasce di prezzo.",
 kh:"Pacchetti con cure, volo e hotel",kp:"Tutto da un unico partner: trattamento, volo andata e ritorno dalla Svizzera, hotel, transfer e assistenza a Belgrado. Le escursioni si aggiungono a piacere.",
 xh:"Escursioni facoltative a Belgrado e dintorni",xn:"Prezzi dei pacchetti calcolati con valori indicativi per trattamento, volo (ca. 250 € andata e ritorno) e hotel (ca. 70 € a notte). Il prezzo vincolante è nel preventivo.",
 sh:"Come si svolge il trattamento",sp:"Prima di partire sa cosa verrà fatto, quanto tempo serve e quanto costa.",
-lh:"Protesi dal nostro laboratorio",lp:"Poiché realizziamo noi stessi corone, ponti e protesi, non paga alcun intermediario. L’odontotecnico è in sede e le modifiche spesso si fanno in giornata.",
+lh:"Protesi dal laboratorio della clinica",lp:"La clinica partner realizza corone, ponti e protesi nel proprio laboratorio, senza laboratori esterni. L’odontotecnico è in sede e le modifiche spesso si fanno in giornata.",
 vh:"Le esperienze dei nostri pazienti svizzeri",vp:"Qui appariranno recensioni reali dei nostri pazienti, pubblicate con il loro consenso.",v1:"Spazio per la prima recensione: nome, località e trattamento.",v1b:"Spazio per una seconda recensione.",v1c:"Spazio per una terza recensione o un link alle recensioni Google.",
-fh:"Domande frequenti",oh:"Ordina cure e viaggio",op:"Scelga trattamento, pacchetto e date. Verifichiamo i dati e inviamo un preventivo vincolante entro 48 ore. Si paga solo dopo aver confermato il preventivo.",oe:"La sua stima",
+fh:"Domande frequenti",oh:"Ordina cure e viaggio",op:"Scelga trattamento, pacchetto e date. Inoltriamo i suoi dati alla clinica e le inviamo il suo preventivo vincolante entro 48 ore. Si paga solo dopo aver confermato il preventivo.",oe:"La sua stima",
 o1:"Di quale trattamento ha bisogno?",o2:"Numero di denti interessati (se noto)",o3:"Pacchetto",o4:"Aeroporto di partenza",o5:"Data di arrivo desiderata",o6:"Persone in viaggio",o7:"Hotel",o8:"Escursioni (facoltative)",o9:"Radiografia o foto (facoltative)",
-fn:"Nome e cognome",fe:"E-mail",ft:"Telefono / WhatsApp",oc:"Cantone di residenza",fm:"Il suo messaggio",oa:"Acconsento all’uso dei miei dati per la preparazione del preventivo.",fb:"Invia l’ordine senza impegno",
-ft1:"Odontoiatria e odontotecnica, Belgrado, Serbia",ft2:"Contenuto di esempio: nome, contatti, prezzi e recensioni sono provvisori."}
+fn:"Nome e cognome",fe:"E-mail",ft:"Telefono / WhatsApp",oc:"Cantone di residenza",fm:"Il suo messaggio",oa:"Acconsento all’uso dei miei dati per la preparazione del preventivo e alla loro trasmissione a tal fine alla clinica curante.",fb:"Invia l’ordine senza impegno",
+ft1:"Agenzia per cure dentali a Belgrado, Serbia",ft2:"Contenuto di esempio: prezzi e recensioni sono provvisori."}
 };
 const W={
 de:{ex:"Beispiel: 2 Implantate und 4 Zirkonkronen",ch:"In der Schweiz",tr:"Behandlung",bg:"In Belgrad, alles inklusive",fl:"Flüge",ho:"Hotel",n:"Nächte",tot:"Total",sv:"Sie sparen",trip:"Reise",trips:"Reisen",tf:"Transfers und Betreuung",from:"ab",insw:"Schweiz, nur Behandlung: ab",pick:"Dieses Paket wählen",none:"Ohne Paket, nur Behandlung",other:"Andere / weiss nicht",own:"Eigene Anreise",h3:"3 Sterne",h4:"4 Sterne",h0:"Kein Hotel nötig",pp:"pro Person",estn:"Paket ab {a} € + Ausflüge {b} €",estx:"Wählen Sie ein Paket für eine Schätzung.",e1:"Bitte wählen Sie mindestens eine Behandlung.",e2:"Bitte geben Sie Name und eine gültige E-Mail-Adresse an.",e3:"Bitte bestätigen Sie die Einwilligung.",okm:"Danke, {n}! Ihre Bestellung ist bei uns eingegangen. Sie erhalten innert 48 Stunden eine verbindliche Offerte an {m}.",hot:"Am meisten gewählt",bk1:"Behandlung wählen",bk2:"Wunschdatum für die Anreise",bk3:"Weiter zur Bestellung",bk4:"Kostenlos und unverbindlich",prev:"Vorheriger Monat",next:"Nächster Monat"},
@@ -466,28 +498,29 @@ const V=[
 {de:["Bleaching","Professionelle Aufhellung in der Praxis"],fr:["Blanchiment","Éclaircissement professionnel au cabinet"],it:["Sbiancamento","Sbiancamento professionale in studio"]}];
 const AIR={de:["Zürich (ZRH)","Genf (GVA)","Basel (BSL)"],fr:["Zurich (ZRH)","Genève (GVA)","Bâle (BSL)"],it:["Zurigo (ZRH)","Ginevra (GVA)","Basilea (BSL)"]};
 const Q=[
-{de:["Ist die Qualität vergleichbar mit der Schweiz?","Wir arbeiten mit Implantatsystemen bekannter Hersteller und geben Ihnen alle Unterlagen mit, damit Ihr Zahnarzt in der Schweiz die Nachsorge übernehmen kann."],fr:["La qualité est-elle comparable à la Suisse ?","Nous utilisons des systèmes d’implants de fabricants reconnus et vous remettons tous les documents, afin que votre dentiste en Suisse puisse assurer le suivi."],it:["La qualità è paragonabile alla Svizzera?","Utilizziamo sistemi implantari di produttori noti e le consegniamo tutta la documentazione, così il suo dentista in Svizzera può seguire i controlli."]},
+{de:["Ist die Qualität vergleichbar mit der Schweiz?","Die Klinik arbeitet mit Implantatsystemen bekannter Hersteller und gibt Ihnen alle Unterlagen mit, damit Ihr Zahnarzt in der Schweiz die Nachsorge übernehmen kann."],fr:["La qualité est-elle comparable à la Suisse ?","La clinique utilise des systèmes d’implants de fabricants reconnus et vous remet tous les documents, afin que votre dentiste en Suisse puisse assurer le suivi."],it:["La qualità è paragonabile alla Svizzera?","La clinica utilizza sistemi implantari di produttori noti e le consegna tutta la documentazione, così il suo dentista in Svizzera può seguire i controlli."]},
 {de:["Wie oft muss ich nach Belgrad reisen?","Für Kronen, Brücken und Veneers meist einmal für 5 bis 7 Tage. Für Implantate zweimal: zuerst das Einsetzen, nach 3 bis 6 Monaten die definitive Krone."],fr:["Combien de fois dois-je venir à Belgrade ?","Pour couronnes, bridges et facettes, généralement une fois pendant 5 à 7 jours. Pour les implants, deux fois : la pose, puis la couronne définitive 3 à 6 mois plus tard."],it:["Quante volte devo venire a Belgrado?","Per corone, ponti e faccette di solito una volta per 5–7 giorni. Per gli impianti due volte: l’inserimento e, dopo 3–6 mesi, la corona definitiva."]},
 {de:["Kann eine Begleitperson mitkommen?","Ja. Geben Sie bei der Bestellung die Anzahl Personen an, wir berechnen Flug und Hotel entsprechend."],fr:["Puis-je venir accompagné ?","Oui. Indiquez le nombre de voyageurs dans la commande, nous adaptons vol et hôtel."],it:["Posso venire con un accompagnatore?","Sì. Indichi il numero di persone nell’ordine, adattiamo volo e hotel."]},
-{de:["Gibt es eine Garantie?","Ja. Sie erhalten eine schriftliche Garantie auf Implantate und Zahnersatz. Die genauen Bedingungen stehen in Ihrer Offerte."],fr:["Y a-t-il une garantie ?","Oui. Vous recevez une garantie écrite sur les implants et les prothèses. Les conditions exactes figurent dans votre devis."],it:["C’è una garanzia?","Sì. Riceve una garanzia scritta su impianti e protesi. Le condizioni esatte sono indicate nel preventivo."]},
+{de:["Gibt es eine Garantie?","Ja. Die Klinik gibt Ihnen eine schriftliche Garantie auf Implantate und Zahnersatz. Die genauen Bedingungen stehen in Ihrer Offerte. Reklamationen nehmen wir entgegen und leiten sie an die Klinik weiter."],fr:["Y a-t-il une garantie ?","Oui. La clinique vous remet une garantie écrite sur les implants et les prothèses. Les conditions exactes figurent dans votre devis. Nous recevons vos réclamations et les transmettons à la clinique."],it:["C’è una garanzia?","Sì. La clinica le rilascia una garanzia scritta su impianti e protesi. Le condizioni esatte sono indicate nel preventivo. Riceviamo i reclami e li inoltriamo alla clinica."]},
 {de:["Zahlt meine Zusatzversicherung?","Das hängt von Ihrer Police ab. Sie erhalten eine detaillierte Rechnung, die Sie bei Ihrer Versicherung einreichen können."],fr:["Mon assurance complémentaire rembourse-t-elle ?","Cela dépend de votre police. Vous recevez une facture détaillée à présenter à votre assurance."],it:["La mia assicurazione complementare rimborsa?","Dipende dalla sua polizza. Riceve una fattura dettagliata da presentare alla sua assicurazione."]}];
 
 L.en={nav1:"Prices",nav6:"Packages",nav2:"How it works",nav3:"Treatments",nav5:"FAQ",navcta:"Order now",
 h1:"New teeth in Belgrade, up to 80 % less than in Switzerland",
-lead:"Implants, crowns and dentures made in our own dental laboratory. Direct flights from Zurich, Geneva or Basel. Book flight, hotel, transfers and excursions with us as one package.",
-cta1:"Order a package",cta2:"See packages",f1:"to your quote",f2b:"Lab",f2:"in house",f3:"flight time",
+lead:"Implants, crowns and dentures at a Belgrade dental clinic with its own dental laboratory. Direct flights from Zurich, Geneva or Basel. We arrange flight, hotel, transfers and excursions as one package.",
+tn:"We are an intermediary agency and do not provide any dental treatment ourselves.",tm:"Clinic and responsibilities",t2n:"Treatment is carried out by a licensed partner clinic in Belgrade under its own professional responsibility. We will tell you the clinic's name and licence before you sign the contract.",imp:"Legal notice",tb:"Transparency",th:"Who does what, and who is responsible for what",tp:"So you know who you are dealing with before you travel.",t1h:"We are an agency",t1p:"We arrange and coordinate: the clinic's quote, flights, hotel, transfers, excursions and personal support in Belgrade. We do not carry out any dental treatment.",t2h:"The treating clinic",t2a:"Name",t2b:"Address",t2c:"Serbian Ministry of Health licence no.",t3h:"Contract and responsibility",t3p:"You sign the treatment contract directly with the clinic. The clinic is responsible for the treatment, including complications and the guarantee. Report any complaint to us: we pass it to the clinic and support you until it is resolved. For flights, hotel, transfers and excursions, the agency is your contracting party.",ft3:"Treatment provided by:",
+cta1:"Order a package",cta2:"See packages",f1:"to your quote",f2b:"Lab",f2:"at the clinic",f3:"flight time",
 p1:"Direct flight, under 2 hours",p2:"Zurich · Geneva · Basel to Belgrade",p3:"Implant with crown",p4:"from 650 €",p5:"Switzerland: from 3200 €",
 ph:"What you save compared with Switzerland",pp:"Guide prices per tooth in euros. You get the exact price in writing in your personal quote, with no hidden costs.",
 lch:"Switzerland",lbg:"Belgrade",pn:"Savings calculated from the midpoint of each price range.",
 kh:"Packages with treatment, flight and hotel",kp:"Everything from one place: treatment, return flight from Switzerland, hotel, transfers and personal support in Belgrade. Add excursions as you like.",
 xh:"Optional excursions in and around Belgrade",xn:"Package prices use guide values for treatment, flight (about 250 € return) and hotel (about 70 € per night). The binding price is in your quote.",
 sh:"How your treatment works",sp:"Before you travel, you know what will be done, how long it takes and what it costs.",
-lh:"Dental work from our own laboratory",lp:"Because we make crowns, bridges and dentures ourselves, you pay no middleman. The dental technician is on site, and adjustments are often possible the same day.",
+lh:"Dental work from the clinic's own laboratory",lp:"The partner clinic makes crowns, bridges and dentures in its own laboratory, with no outside lab in between. The dental technician is on site, and adjustments are often possible the same day.",
 vh:"Experiences of our patients from Switzerland",vp:"Real reviews from our patients will appear here, published with their consent.",v1:"Space for the first patient review with first name, place and treatment.",v1b:"Space for a second patient review.",v1c:"Space for a third review or a link to Google reviews.",
-fh:"Frequently asked questions",oh:"Order treatment and travel",op:"Choose treatment, package and travel dates. We check your details and send a binding quote within 48 hours. You pay only once you confirm the quote.",oe:"Your estimate",
+fh:"Frequently asked questions",oh:"Order treatment and travel",op:"Choose treatment, package and travel dates. We pass your details to the clinic and send you its binding quote within 48 hours. You pay only once you confirm the quote.",oe:"Your estimate",
 o1:"Which treatment do you need?",o2:"Number of teeth affected (if known)",o3:"Package",o4:"Departure airport",o5:"Preferred arrival date",o6:"Travellers",o7:"Hotel",o8:"Excursions (optional)",o9:"X-ray or photos (optional)",
-fn:"Full name",fe:"Email",ft:"Phone / WhatsApp",oc:"Canton of residence",fm:"Your message",oa:"I agree that my details may be used to prepare the quote.",fb:"Send order without obligation",
-ft1:"Dentistry and dental technology, Belgrade, Serbia",ft2:"Sample content: name, contact details, prices and reviews are placeholders."};
+fn:"Full name",fe:"Email",ft:"Phone / WhatsApp",oc:"Canton of residence",fm:"Your message",oa:"I agree that my details may be used to prepare the quote and passed to the treating clinic for that purpose.",fb:"Send order without obligation",
+ft1:"Dental treatment agency in Belgrade, Serbia",ft2:"Sample content: prices and reviews are placeholders."};
 W.en={ex:"Example: 2 implants and 4 zirconia crowns",ch:"In Switzerland",tr:"Treatment",bg:"In Belgrade, all inclusive",fl:"Flights",ho:"Hotel",n:"nights",tot:"Total",sv:"You save",trip:"trip",trips:"trips",tf:"Transfers and support",from:"from",insw:"Switzerland, treatment only: from",pick:"Choose this package",none:"No package, treatment only",other:"Other / not sure",own:"Own travel",h3:"3 stars",h4:"4 stars",h0:"No hotel needed",pp:"per person",estn:"Package from {a} € + excursions {b} €",estx:"Choose a package to see an estimate.",e1:"Please choose at least one treatment.",e2:"Please enter your name and a valid email address.",e3:"Please confirm your consent.",okm:"Thank you, {n}! We have received your order. You will get a binding quote at {m} within 48 hours.",hot:"Most popular",bk1:"Choose treatment",bk2:"Preferred arrival date",bk3:"Continue to order",bk4:"Free and without obligation",prev:"Previous month",next:"Next month"};
 ["Implant with crown","Zirconia crown","Porcelain-fused-to-metal crown","Ceramic veneer","Full denture per jaw"].forEach((t,i)=>P[i].n.en=t);
 [["Smile","4 zirconia crowns or veneers"],["Implant","1 implant with zirconia crown"],["Complete","2 implants and 4 zirconia crowns"]].forEach(([a,b],i)=>{PK[i].n.en=a;PK[i].d.en=b});
@@ -495,7 +528,7 @@ W.en={ex:"Example: 2 implants and 4 zirconia crowns",ch:"In Switzerland",tr:"Tre
 [["Send your order and X-ray","Fill in the order and send a recent panoramic X-ray (OPG) or photos."],["Binding quote","Within 48 hours you get a treatment plan, fixed price and travel proposal."],["Travel to Belgrade","We book flight and hotel, meet you at the airport and go with you to every appointment."],["Treatment and check-up","Crowns and bridges are usually ready in 5 to 7 days. Implants need a second visit after 3 to 6 months."]].forEach((x,i)=>S[i].en=x);
 [["Dental implants","Single tooth to full jaw, including All-on-4"],["Crowns and bridges","Zirconia, all-ceramic or porcelain-fused-to-metal"],["Veneers","Thin ceramic shells for a natural smile"],["Dentures","Partial and full dentures, also on implants"],["General dentistry","Fillings, root canal treatment, hygiene"],["Whitening","Professional in-clinic whitening"]].forEach((x,i)=>V[i].en=x);
 AIR.en=["Zurich (ZRH)","Geneva (GVA)","Basel (BSL)"];
-[["Is the quality comparable to Switzerland?","We work with implant systems from well-known manufacturers and give you all the records, so your dentist in Switzerland can take over aftercare."],["How often do I need to travel to Belgrade?","For crowns, bridges and veneers usually once, for 5 to 7 days. For implants twice: first placement, then the final crown after 3 to 6 months."],["Can someone come with me?","Yes. Enter the number of travellers in your order and we will plan flight and hotel accordingly."],["Is there a guarantee?","Yes. You receive a written guarantee on implants and dental work. The exact terms are in your quote."],["Will my supplementary insurance pay?","That depends on your policy. You receive a detailed invoice to submit to your insurer."]].forEach((x,i)=>Q[i].en=x);
+[["Is the quality comparable to Switzerland?","The clinic works with implant systems from well-known manufacturers and gives you all the records, so your dentist in Switzerland can take over aftercare."],["How often do I need to travel to Belgrade?","For crowns, bridges and veneers usually once, for 5 to 7 days. For implants twice: first placement, then the final crown after 3 to 6 months."],["Can someone come with me?","Yes. Enter the number of travellers in your order and we will plan flight and hotel accordingly."],["Is there a guarantee?","Yes. The clinic gives you a written guarantee on implants and dental work. The exact terms are in your quote. We take your complaints and pass them on to the clinic."],["Will my supplementary insurance pay?","That depends on your policy. You receive a detailed invoice to submit to your insurer."]].forEach((x,i)=>Q[i].en=x);
 const els=[...document.querySelectorAll("[data-i]")];
 L.de={};els.forEach(e=>{L.de[e.dataset.i]=e.textContent});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -527,6 +560,11 @@ const pk=PK[i],a=cost(pk,0,"bg")+travel(pk)+(pax-1)*pk.trips*FLIGHT;
 $("est").textContent=`${w.from} ${fmt(a+ex)} €`;
 $("estd").textContent=w.estn.replace("{a}",fmt(a)).replace("{b}",fmt(ex));
 }
+/* Podaci o agenciji i klinici: ovde zameniti placeholder-e pravim podacima */
+/* Dok je name prazan, sajt prikazuje: "Name und Bewilligung teilen wir vor Vertragsabschluss mit" */
+const INFO={agency:"LIA Senka Kanazir PR, Beograd-Zemun",name:"",address:"",license:""};
+document.querySelectorAll("[data-c]").forEach(e=>{e.textContent=INFO[e.dataset.c]});
+document.querySelectorAll(INFO.name?".clnone":".clinfo").forEach(e=>{e.hidden=true});
 let cm=(d=>new Date(d.getFullYear(),d.getMonth(),1))(new Date());
 const iso=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
 function renderBk(){

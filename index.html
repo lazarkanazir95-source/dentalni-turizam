@@ -136,7 +136,8 @@ header.sc{border-bottom-color:var(--line)}
 .pc .chl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:15px;color:var(--mut)}
 .pc .chl span{white-space:nowrap}
 .pc s{text-decoration-thickness:2px;font-weight:700;white-space:nowrap}
-.svcs.all .svc:first-child{grid-column:1/-1;background:var(--tint);border-color:var(--gold)}
+.svcs.all .svc:first-child{grid-column:1/-1;background:var(--tint);border-color:var(--gold);text-align:center}
+.svcs.all .svc:first-child h3{justify-content:center}
 .pc .pct{position:absolute;top:20px;right:20px;background:var(--tint2);color:var(--gold-dd);font-weight:800;font-size:13.5px;padding:4px 10px;border-radius:999px}
 .svcs.all{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
 .kl{background:var(--tint)}
@@ -538,7 +539,7 @@ const P=[
 {n:{de:"Veneers",fr:"Facettes",it:"Faccette",en:"Veneers"},ch:1850,bg:290},
 {n:{de:"All-on-4 / All-on-6",fr:"All-on-4 / All-on-6",it:"All-on-4 / All-on-6",en:"All-on-4 / All-on-6"},ch:21000,bg:4800}];
 const SV=[
-{de:["Untersuchung und Beratung","Befund, Röntgenbild und Behandlungsplan. Die Erstuntersuchung ist kostenlos."],fr:["Examen et consultation","Bilan, radiographie et plan de traitement. Le premier examen est gratuit."],it:["Visita e consulenza","Diagnosi, radiografia e piano di cura. La prima visita è gratuita."],en:["Examination and consultation","Assessment, X-ray and treatment plan. The first examination is free."]},
+{de:["Untersuchung und Beratung","Befund, Röntgenbild und Behandlungsplan."],fr:["Examen et consultation","Bilan, radiographie et plan de traitement."],it:["Visita e consulenza","Diagnosi, radiografia e piano di cura."],en:["Examination and consultation","Assessment, X-ray and treatment plan."]},
 {de:["Ästhetische Zahnmedizin","Form, Farbe und Stellung der Zähne harmonisch gestalten."],fr:["Dentisterie esthétique","Harmoniser la forme, la teinte et la position des dents."],it:["Odontoiatria estetica","Forma, colore e posizione dei denti in armonia."],en:["Cosmetic dentistry","Shape, colour and position of the teeth in harmony."]},
 {de:["Ästhetische Füllungen","Zahnfarbene Kompositfüllungen, unsichtbar im Lächeln."],fr:["Obturations esthétiques","Composites couleur dent, invisibles dans le sourire."],it:["Otturazioni estetiche","Compositi del colore del dente, invisibili nel sorriso."],en:["Aesthetic fillings","Tooth-coloured composite fillings that blend into your smile."]},
 {de:["Bleaching","Professionelle Zahnaufhellung in der Praxis."],fr:["Blanchiment","Éclaircissement professionnel au cabinet."],it:["Sbiancamento","Sbiancamento professionale in studio."],en:["Teeth whitening","Professional in-clinic whitening."]},

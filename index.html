@@ -127,6 +127,19 @@ header.sc{border-bottom-color:var(--line)}
 .bar i{display:block;height:12px;border-radius:999px;flex:none}
 .save{font-weight:800;font-size:20px;color:var(--gold-d);text-align:right;white-space:nowrap}
 .note{font-size:14px;color:var(--mut);margin-top:16px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.pc{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px 24px 22px;display:flex;flex-direction:column;gap:4px}
+.pc h3{font-size:17px;line-height:1.3;margin:0 0 14px;padding-right:58px}
+.pc .big{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,2.3vw,34px);font-weight:600;color:var(--gold-dd);line-height:1.15;white-space:nowrap;margin-bottom:16px}
+.pc .chl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:15px;color:var(--mut)}
+.pc .chl span{white-space:nowrap}
+.pc s{text-decoration-thickness:2px;font-weight:700;white-space:nowrap}
+.svcs.all .svc:first-child{grid-column:1/-1;background:var(--tint);border-color:var(--gold)}
+.pc .pct{position:absolute;top:20px;right:20px;background:var(--tint2);color:var(--gold-dd);font-weight:800;font-size:13.5px;padding:4px 10px;border-radius:999px}
+.svcs.all{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+@media(max-width:1080px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.svcs.all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pgrid,.svcs.all{grid-template-columns:minmax(0,1fr)}}
 
 /* lab */
 .lab{background:var(--tint)}
@@ -298,7 +311,7 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 <div class="wrap">
 <div><div class="t" data-i="p1">Direktflug, unter 2 Stunden</div></div>
 <div class="route" aria-label="ZRH, GVA, BSL → BEG"><div class="ap"><span>ZRH</span><span>GVA</span><span>BSL</span></div><span class="ln"></span><span class="to">BEG</span></div>
-<div class="pr"><div class="sm" data-i="p3">Implantat mit Krone</div><b data-i="p4">ab 650 €</b> <span class="sm" data-i="p5">Schweiz: ab 3200 €</span></div>
+<div class="pr"><div class="sm" data-i="p3">Zahnimplantat (Nobel Biocare)</div><b data-i="p4">ab 650 €</b> <span class="sm" data-i="p5">Schweiz: ca. 2.200 €</span></div>
 </div>
 </div>
 
@@ -306,30 +319,39 @@ footer{padding-block:64px 28px;border-top:1px solid var(--line)}
 <div class="wrap">
 <div>
 <span class="badge" data-i="nav1">Preise</span>
-<h2 data-i="ph">Was Sie im Vergleich zur Schweiz sparen</h2>
-<p class="lede" data-i="pp">Richtwerte pro Zahn in Euro. Den genauen Preis erhalten Sie schriftlich in Ihrer persönlichen Offerte, ohne versteckte Kosten.</p>
-<div class="leg"><span><i style="background:var(--line)"></i><span data-i="lch">Schweiz</span></span><span><i style="background:var(--gold)"></i><span data-i="lbg">Belgrad</span></span></div>
+<h2 data-i="ph">Preise in Belgrad im Vergleich zur Schweiz</h2>
+<p class="lede" data-i="pp">Gleiche Materialien, gleiche Technologie. Vergleichen Sie die Preise der meistgefragten Behandlungen, alle Angaben in Euro.</p>
 </div>
 <div class="card cmp" id="cmp"></div>
 </div>
 <div class="wrap">
-<div class="card tbl" id="rows" style="grid-column:1/-1"></div>
+<div class="pgrid" id="rows" style="grid-column:1/-1"></div>
 </div>
-<div class="wrap"><p class="note" data-i="pn" style="grid-column:1/-1">Ersparnis berechnet aus dem Mittelwert der Preisspannen.</p></div>
+<div class="wrap"><p class="note" data-i="pn" style="grid-column:1/-1">Schweizer Preise sind Richtwerte. Den genauen Preis erhalten Sie von der Klinik nach Auswertung Ihres Röntgenbilds bzw. nach der kostenlosen Erstuntersuchung.</p></div>
 </section>
 
-<section class="feat lab" id="leistungen">
+<section class="feat lab" id="labor">
 <div class="wrap">
 <div class="ph">
 <img src="img/klinika.jpg" width="2000" height="1500" loading="lazy" alt="Zahnarzt im Gespräch mit einer lächelnden Patientin im hellen Behandlungsraum">
 <div class="float"><span class="ic">✓</span><span><b data-i="f2b">Labor</b><span class="sm" data-i="f2">in der Klinik</span></span></div>
 </div>
 <div>
-<span class="badge" data-i="nav3">Leistungen</span>
+<span class="badge" data-i="f2b">Labor</span>
 <h2 data-i="lh">Zahnersatz aus dem Labor der Klinik</h2>
 <p class="lede" data-i="lp">Die Partnerklinik stellt Kronen, Brücken und Prothesen im eigenen Labor her, ohne externes Labor dazwischen. Der Zahntechniker ist im Haus, Anpassungen sind oft am selben Tag möglich.</p>
-<div class="svcs" id="svcs"></div>
 </div>
+</div>
+</section>
+
+<section class="feat" id="leistungen">
+<div class="wrap">
+<div>
+<span class="badge" data-i="nav3">Leistungen</span>
+<h2 data-i="uh">Zahnmedizinische Leistungen</h2>
+<p class="lede" data-i="up">Alle Arten zahnärztlicher Behandlungen nach modernen internationalen Methoden. Die Erstuntersuchung in der Klinik ist kostenlos.</p>
+</div>
+<div class="svcs all" id="svcs" style="grid-column:1/-1"></div>
 </div>
 </section>
 
@@ -470,15 +492,29 @@ de:{ex:"Beispiel: 2 Implantate und 4 Zirkonkronen",ch:"In der Schweiz",tr:"Behan
 fr:{ex:"Exemple : 2 implants et 4 couronnes zircone",ch:"En Suisse",tr:"Traitement",bg:"À Belgrade, tout compris",fl:"Vols",ho:"Hôtel",n:"nuits",tot:"Total",sv:"Vous économisez",trip:"séjour",trips:"séjours",tf:"Transferts et accompagnement",from:"dès",insw:"Suisse, traitement seul : dès",pick:"Choisir ce forfait",none:"Sans forfait, traitement seul",other:"Autre / je ne sais pas",own:"Voyage par mes propres moyens",h3:"3 étoiles",h4:"4 étoiles",h0:"Pas d’hôtel",pp:"par personne",estn:"Forfait dès {a} € + excursions {b} €",estx:"Choisissez un forfait pour obtenir une estimation.",e1:"Veuillez choisir au moins un traitement.",e2:"Veuillez indiquer votre nom et une adresse e-mail valide.",e3:"Veuillez confirmer votre accord.",okm:"Merci, {n} ! Votre commande nous est parvenue. Vous recevrez un devis ferme sous 48 heures à {m}.",hot:"Le plus choisi",bk1:"Choisir le traitement",bk2:"Date d’arrivée souhaitée",bk3:"Continuer vers la commande",bk4:"Gratuit et sans engagement",prev:"Mois précédent",next:"Mois suivant"},
 it:{ex:"Esempio: 2 impianti e 4 corone in zirconia",ch:"In Svizzera",tr:"Trattamento",bg:"A Belgrado, tutto incluso",fl:"Voli",ho:"Hotel",n:"notti",tot:"Totale",sv:"Risparmia",trip:"viaggio",trips:"viaggi",tf:"Transfer e assistenza",from:"da",insw:"Svizzera, solo trattamento: da",pick:"Scegli questo pacchetto",none:"Senza pacchetto, solo trattamento",other:"Altro / non so",own:"Viaggio in proprio",h3:"3 stelle",h4:"4 stelle",h0:"Nessun hotel",pp:"a persona",estn:"Pacchetto da {a} € + escursioni {b} €",estx:"Scelga un pacchetto per una stima.",e1:"Scelga almeno un trattamento.",e2:"Indichi nome e un indirizzo e-mail valido.",e3:"Confermi il consenso.",okm:"Grazie, {n}! Il suo ordine è arrivato. Riceverà un preventivo vincolante entro 48 ore a {m}.",hot:"Il più scelto",bk1:"Scegli il trattamento",bk2:"Data di arrivo desiderata",bk3:"Continua con l’ordine",bk4:"Gratuito e senza impegno",prev:"Mese precedente",next:"Mese successivo"}};
 const FLIGHT=250,NIGHT=70;
+/* Cene: Beograd (od) i Švajcarska (okvirno), izvor dental-clinic.rs */
 const P=[
-{n:{de:"Implantat mit Krone",fr:"Implant avec couronne",it:"Impianto con corona"},ch:[3200,5900],bg:[650,1100]},
-{n:{de:"Zirkonkrone",fr:"Couronne zircone",it:"Corona in zirconia"},ch:[1200,2500],bg:[250,400]},
-{n:{de:"Metallkeramikkrone",fr:"Couronne céramo-métallique",it:"Corona in metallo-ceramica"},ch:[900,1600],bg:[150,250]},
-{n:{de:"Keramik-Veneer",fr:"Facette céramique",it:"Faccetta in ceramica"},ch:[1200,2000],bg:[250,400]},
-{n:{de:"Vollprothese pro Kiefer",fr:"Prothèse complète par mâchoire",it:"Protesi totale per arcata"},ch:[2000,4000],bg:[400,800]}];
+{n:{de:"Zahnimplantat (Nobel Biocare)",fr:"Implant dentaire (Nobel Biocare)",it:"Impianto dentale (Nobel Biocare)",en:"Dental implant (Nobel Biocare)"},ch:2200,bg:650},
+{n:{de:"Zirkonkrone",fr:"Couronne zircone",it:"Corona in zirconia",en:"Zirconia crown"},ch:1700,bg:250},
+{n:{de:"Veneers",fr:"Facettes",it:"Faccette",en:"Veneers"},ch:1850,bg:290},
+{n:{de:"All-on-4 / All-on-6",fr:"All-on-4 / All-on-6",it:"All-on-4 / All-on-6",en:"All-on-4 / All-on-6"},ch:21000,bg:4800}];
+const SV=[
+{de:["Untersuchung und Beratung","Befund, Röntgenbild und Behandlungsplan. Die Erstuntersuchung ist kostenlos."],fr:["Examen et consultation","Bilan, radiographie et plan de traitement. Le premier examen est gratuit."],it:["Visita e consulenza","Diagnosi, radiografia e piano di cura. La prima visita è gratuita."],en:["Examination and consultation","Assessment, X-ray and treatment plan. The first examination is free."]},
+{de:["Ästhetische Zahnmedizin","Form, Farbe und Stellung der Zähne harmonisch gestalten."],fr:["Dentisterie esthétique","Harmoniser la forme, la teinte et la position des dents."],it:["Odontoiatria estetica","Forma, colore e posizione dei denti in armonia."],en:["Cosmetic dentistry","Shape, colour and position of the teeth in harmony."]},
+{de:["Ästhetische Füllungen","Zahnfarbene Kompositfüllungen, unsichtbar im Lächeln."],fr:["Obturations esthétiques","Composites couleur dent, invisibles dans le sourire."],it:["Otturazioni estetiche","Compositi del colore del dente, invisibili nel sorriso."],en:["Aesthetic fillings","Tooth-coloured composite fillings that blend into your smile."]},
+{de:["Bleaching","Professionelle Zahnaufhellung in der Praxis."],fr:["Blanchiment","Éclaircissement professionnel au cabinet."],it:["Sbiancamento","Sbiancamento professionale in studio."],en:["Teeth whitening","Professional in-clinic whitening."]},
+{de:["CAD/CAM","Computergestützt geplante und gefräste Kronen und Inlays, präzise und schnell."],fr:["CAO/FAO","Couronnes et inlays conçus et fraisés par ordinateur, précis et rapides."],it:["CAD/CAM","Corone e intarsi progettati e fresati al computer, precisi e rapidi."],en:["CAD/CAM","Computer-designed and milled crowns and inlays, precise and fast."]},
+{de:["Veneers","Dünne Keramikschalen für ein natürliches Lächeln."],fr:["Facettes","Fines coques en céramique pour un sourire naturel."],it:["Faccette","Sottili gusci in ceramica per un sorriso naturale."],en:["Veneers","Thin ceramic shells for a natural smile."]},
+{de:["Implantologie","Implantate von Nobel Biocare, vom Einzelzahn bis All-on-4 und All-on-6."],fr:["Implantologie","Implants Nobel Biocare, d’une dent jusqu’à All-on-4 et All-on-6."],it:["Implantologia","Impianti Nobel Biocare, dal singolo dente fino ad All-on-4 e All-on-6."],en:["Implantology","Nobel Biocare implants, from a single tooth to All-on-4 and All-on-6."]},
+{de:["Oralchirurgie","Zahnentfernungen, Weisheitszähne und Knochenaufbau."],fr:["Chirurgie orale","Extractions, dents de sagesse et greffe osseuse."],it:["Chirurgia orale","Estrazioni, denti del giudizio e innesti ossei."],en:["Oral surgery","Extractions, wisdom teeth and bone grafting."]},
+{de:["Prothetik","Kronen, Brücken und Prothesen, auch auf Implantaten."],fr:["Prothèse","Couronnes, bridges et prothèses, aussi sur implants."],it:["Protesi","Corone, ponti e protesi, anche su impianti."],en:["Prosthetics","Crowns, bridges and dentures, also on implants."]},
+{de:["Parodontologie","Behandlung von Zahnfleischentzündung und Parodontitis."],fr:["Parodontologie","Traitement de la gingivite et de la parodontite."],it:["Parodontologia","Cura di gengivite e parodontite."],en:["Periodontics","Treatment of gum inflammation and periodontitis."]},
+{de:["Endodontie","Wurzelkanalbehandlung, damit der eigene Zahn erhalten bleibt."],fr:["Endodontie","Traitement de racine pour conserver votre propre dent."],it:["Endodonzia","Devitalizzazione per conservare il proprio dente."],en:["Endodontics","Root canal treatment to save your own tooth."]},
+{de:["Kieferorthopädie","Feste und herausnehmbare Zahnspangen für gerade Zähne."],fr:["Orthodontie","Appareils fixes et amovibles pour des dents alignées."],it:["Ortodonzia","Apparecchi fissi e mobili per denti allineati."],en:["Orthodontics","Fixed and removable braces for straight teeth."]},
+{de:["Lasertherapie","Schonende Laserbehandlung von Zahnfleisch und Weichgewebe."],fr:["Thérapie laser","Traitement laser en douceur des gencives et tissus mous."],it:["Terapia laser","Trattamento laser delicato di gengive e tessuti molli."],en:["Laser treatment","Gentle laser treatment of gums and soft tissue."]}];
 const PK=[
 {n:{de:"Lächeln",fr:"Sourire",it:"Sorriso"},d:{de:"4 Zirkonkronen oder Veneers",fr:"4 couronnes zircone ou facettes",it:"4 corone in zirconia o faccette"},it:[[1,4]],trips:1,nights:6},
-{n:{de:"Implantat",fr:"Implant",it:"Impianto"},d:{de:"1 Implantat mit Zirkonkrone",fr:"1 implant avec couronne zircone",it:"1 impianto con corona in zirconia"},it:[[0,1]],trips:2,nights:8},
+{n:{de:"Implantat",fr:"Implant",it:"Impianto"},d:{de:"1 Implantat mit Zirkonkrone",fr:"1 implant avec couronne zircone",it:"1 impianto con corona in zirconia"},it:[[0,1],[1,1]],trips:2,nights:8},
 {n:{de:"Komplett",fr:"Complet",it:"Completo"},d:{de:"2 Implantate und 4 Zirkonkronen",fr:"2 implants et 4 couronnes zircone",it:"2 impianti e 4 corone in zirconia"},it:[[0,2],[1,4]],trips:2,nights:12,hot:1}];
 const EX=[
 {n:{de:"Führung Festung Kalemegdan",fr:"Visite de la forteresse de Kalemegdan",it:"Visita della fortezza di Kalemegdan"},d:{de:"2 Std. zu Fuss, mit Aussicht auf beide Flüsse",fr:"2 h à pied, vue sur les deux fleuves",it:"2 ore a piedi, vista sui due fiumi"},p:35},
@@ -523,7 +559,6 @@ o1:"Which treatment do you need?",o2:"Number of teeth affected (if known)",o3:"P
 fn:"Full name",fe:"Email",ft:"Phone / WhatsApp",oc:"Canton of residence",fm:"Your message",oa:"I agree that my details may be used to prepare the quote and passed to the treating clinic for that purpose.",fb:"Send order without obligation",
 ft1:"Dental treatment agency in Belgrade, Serbia",ft2:"Sample content: prices and reviews are placeholders."};
 W.en={ex:"Example: 2 implants and 4 zirconia crowns",ch:"In Switzerland",tr:"Treatment",bg:"In Belgrade, all inclusive",fl:"Flights",ho:"Hotel",n:"nights",tot:"Total",sv:"You save",trip:"trip",trips:"trips",tf:"Transfers and support",from:"from",insw:"Switzerland, treatment only: from",pick:"Choose this package",none:"No package, treatment only",other:"Other / not sure",own:"Own travel",h3:"3 stars",h4:"4 stars",h0:"No hotel needed",pp:"per person",estn:"Package from {a} € + excursions {b} €",estx:"Choose a package to see an estimate.",e1:"Please choose at least one treatment.",e2:"Please enter your name and a valid email address.",e3:"Please confirm your consent.",okm:"Thank you, {n}! We have received your order. You will get a binding quote at {m} within 48 hours.",hot:"Most popular",bk1:"Choose treatment",bk2:"Preferred arrival date",bk3:"Continue to order",bk4:"Free and without obligation",prev:"Previous month",next:"Next month"};
-["Implant with crown","Zirconia crown","Porcelain-fused-to-metal crown","Ceramic veneer","Full denture per jaw"].forEach((t,i)=>P[i].n.en=t);
 [["Smile","4 zirconia crowns or veneers"],["Implant","1 implant with zirconia crown"],["Complete","2 implants and 4 zirconia crowns"]].forEach(([a,b],i)=>{PK[i].n.en=a;PK[i].d.en=b});
 [["Kalemegdan Fortress tour","2 hours on foot, views over both rivers"],["Boat trip on the Sava and Danube","90 minutes in the evening"],["Dinner in Skadarlija","Serbian food with live music"],["Day trip to Novi Sad and Fruška Gora","Petrovaradin Fortress, wine cellar, monasteries"]].forEach(([a,b],i)=>{EX[i].n.en=a;EX[i].d.en=b});
 [["Send your order and X-ray","Fill in the order and send a recent panoramic X-ray (OPG) or photos."],["Binding quote","Within 48 hours you get a treatment plan, fixed price and travel proposal."],["Travel to Belgrade","We book flight and hotel, meet you at the airport and go with you to every appointment."],["Treatment and check-up","Crowns and bridges are usually ready in 5 to 7 days. Implants need a second visit after 3 to 6 months."]].forEach((x,i)=>S[i].en=x);
@@ -562,34 +597,40 @@ Object.assign(W.en,{bg:"In Belgrade, with travel costs",ho:"Accommodation",tf:"A
 Object.assign(S[0],{de:["Anfrage und Röntgenbild senden","Füllen Sie die Anfrage aus und senden Sie ein aktuelles Panorama-Röntgenbild (OPG) oder Fotos."],fr:["Envoyer la demande et une radio","Remplissez la demande et envoyez une radiographie panoramique récente (OPG) ou des photos."],it:["Inviare richiesta e radiografia","Compili la richiesta e invii una radiografia panoramica recente (OPT) o alcune foto."],en:["Send your enquiry and X-ray","Fill in the enquiry and send a recent panoramic X-ray (OPG) or photos."]});
 Object.assign(S[2],{de:["Anreise nach Belgrad","Flug und Unterkunft buchen Sie selbst, wir geben Ihnen Empfehlungen. Wir holen Sie am Flughafen ab und begleiten Sie zu allen Terminen."],fr:["Arrivée à Belgrade","Vous réservez vol et hébergement vous-même, sur nos conseils. Nous venons vous chercher à l’aéroport et vous accompagnons à chaque rendez-vous."],it:["Arrivo a Belgrado","Volo e alloggio li prenota lei, con i nostri consigli. La accogliamo in aeroporto e la accompagniamo a ogni appuntamento."],en:["Travel to Belgrade","You book flight and accommodation yourself, with our recommendations. We meet you at the airport and go with you to every appointment."]});
 Object.assign(Q[2],{de:["Kann eine Begleitperson mitkommen?","Ja. Geben Sie in der Anfrage die Anzahl Personen an, wir berücksichtigen das bei unseren Reiseempfehlungen."],fr:["Puis-je venir accompagné ?","Oui. Indiquez le nombre de voyageurs dans la demande, nous en tenons compte dans nos conseils de voyage."],it:["Posso venire con un accompagnatore?","Sì. Indichi il numero di persone nella richiesta, ne teniamo conto nei nostri consigli di viaggio."],en:["Can someone come with me?","Yes. Enter the number of travellers in your enquiry and we will take it into account in our travel recommendations."]});
+/* Cenovnik i usluge po uzoru na dental-clinic.rs */
+Object.assign(L.fr,{p3:"Implant dentaire (Nobel Biocare)",p5:"Suisse : env. 2.200 €",ph:"Prix à Belgrade comparés à la Suisse",pp:"Mêmes matériaux, même technologie. Comparez les prix des traitements les plus demandés, tous en euros.",pn:"Les prix suisses sont indicatifs. La clinique vous indique le prix exact après analyse de votre radiographie ou après le premier examen gratuit.",uh:"Soins dentaires",up:"Tous les soins dentaires selon des méthodes internationales modernes. Le premier examen à la clinique est gratuit."});
+Object.assign(L.it,{p3:"Impianto dentale (Nobel Biocare)",p5:"Svizzera: ca. 2.200 €",ph:"Prezzi a Belgrado rispetto alla Svizzera",pp:"Stessi materiali, stessa tecnologia. Confronti i prezzi dei trattamenti più richiesti, tutti in euro.",pn:"I prezzi svizzeri sono indicativi. La clinica le comunica il prezzo esatto dopo aver valutato la radiografia o dopo la prima visita gratuita.",uh:"Servizi odontoiatrici",up:"Tutti i tipi di cure dentali secondo metodi internazionali moderni. La prima visita in clinica è gratuita."});
+Object.assign(L.en,{p3:"Dental implant (Nobel Biocare)",p5:"Switzerland: approx. 2.200 €",ph:"Prices in Belgrade compared with Switzerland",pp:"Same materials, same technology. Compare the prices of the most requested treatments, all in euros.",pn:"Swiss prices are approximate. The clinic gives you the exact price after reviewing your X-ray or after the free first examination.",uh:"Dental services",up:"All types of dental care using modern international methods. The first examination at the clinic is free."});
+Object.assign(W.de,{inbg:"Preis in Belgrad",ca:"ca.",insw:"Schweiz, nur Behandlung: ca."});
+Object.assign(W.fr,{inbg:"Prix à Belgrade",ca:"env.",insw:"Suisse, soins seuls : env."});
+Object.assign(W.it,{inbg:"Prezzo a Belgrado",ca:"ca.",insw:"Svizzera, solo cure: ca."});
+Object.assign(W.en,{inbg:"Price in Belgrade",ca:"approx.",insw:"Switzerland, treatment only: approx."});
 const els=[...document.querySelectorAll("[data-i]")];
 L.de={};els.forEach(e=>{L.de[e.dataset.i]=e.textContent});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lg="de";
 const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
-const max=Math.max(...P.map(p=>p.ch[1]));
-const cost=(pk,k,side)=>pk.it.reduce((s,[i,q])=>s+P[i][side][k]*q,0);
+const cost=(pk,side)=>pk.it.reduce((s,[i,q])=>s+P[i][side]*q,0);
 const travel=pk=>pk.trips*FLIGHT+pk.nights*NIGHT;
 const $=id=>document.getElementById(id);
 function renderCmp(){
 const w=W[lg],pk=PK[2],t=travel(pk);
-const ch=[cost(pk,0,"ch"),cost(pk,1,"ch")],bg=[cost(pk,0,"bg"),cost(pk,1,"bg")];
-const tot=[bg[0]+t,bg[1]+t];
+const ch=cost(pk,"ch"),bg=cost(pk,"bg"),tot=bg+t;
 $("cmp").innerHTML=`<div class="sm">${esc(w.ex)}</div>
 <div class="cgrp">${esc(w.ch)}</div>
-<div class="cl ch t"><span>${esc(w.tr)}</span><b>${fmt(ch[0])}–${fmt(ch[1])} €</b></div>
+<div class="cl ch t"><span>${esc(w.tr)}</span><b>${esc(w.ca)} ${fmt(ch)} €</b></div>
 <div class="cgrp">${esc(w.bg)}</div>
-<div class="cl"><span>${esc(w.tr)}</span><b>${fmt(bg[0])}–${fmt(bg[1])} €</b></div>
+<div class="cl"><span>${esc(w.tr)}</span><b>${esc(w.from)} ${fmt(bg)} €</b></div>
 <div class="cl"><span>${esc(w.fl)}, ${pk.trips} ${esc(w.trips)}</span><b>${fmt(pk.trips*FLIGHT)} €</b></div>
 <div class="cl"><span>${esc(w.ho)}, ${pk.nights} ${esc(w.n)}</span><b>${fmt(pk.nights*NIGHT)} €</b></div>
-<div class="cl t"><span>${esc(w.tot)}</span><b>${fmt(tot[0])}–${fmt(tot[1])} €</b></div>
-<div class="sv"><span>${esc(w.sv)}</span><b>${fmt(ch[0]-tot[0])}–${fmt(ch[1]-tot[1])} €</b></div>`;
+<div class="cl t"><span>${esc(w.tot)}</span><b>${esc(w.from)} ${fmt(tot)} €</b></div>
+<div class="sv"><span>${esc(w.sv)}</span><b>${esc(w.ca)} ${fmt(ch-tot)} €</b></div>`;
 }
 function estimate(){
 const w=W[lg],i=$("o-pk").selectedIndex-1,pax=+$("o-pax").value||1;
 const ex=[...document.querySelectorAll("#o-ex input:checked")].reduce((s,x)=>s+EX[+x.value].p,0)*pax;
 if(i<0){$("est").textContent=ex?`${fmt(ex)} €`:"–";$("estd").textContent=w.estx;return}
-const pk=PK[i],a=cost(pk,0,"bg")+travel(pk)+(pax-1)*pk.trips*FLIGHT;
+const pk=PK[i],a=cost(pk,"bg")+travel(pk)+(pax-1)*pk.trips*FLIGHT;
 $("est").textContent=`${w.from} ${fmt(a+ex)} €`;
 $("estd").textContent=w.estn.replace("{a}",fmt(a)).replace("{b}",fmt(ex));
 }
@@ -621,14 +662,11 @@ els.forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});
 document.documentElement.lang=lg;
 document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lg));
 renderCmp();
-$("rows").innerHTML=P.map(p=>{
-const sv=Math.round(100*(1-(p.bg[0]+p.bg[1])/(p.ch[0]+p.ch[1])));
-const bar=(r,c)=>`<div class="bar"><i style="width:${(r[1]/max*72).toFixed(1)}%;background:${c}"></i>${fmt(r[0])}–${fmt(r[1])} €</div>`;
-return `<div class="row"><div class="n">${esc(p.n[lg])}</div><div class="bars">${bar(p.ch,"#e4d9c4")}${bar(p.bg,"var(--gold)")}</div><div class="save">−${sv} %</div></div>`}).join("");
-$("pks").innerHTML=PK.map((p,i)=>`<div class="pk${p.hot?" hot":""}">${p.hot?`<span class="tag">${esc(w.hot)}</span>`:""}<h3>${esc(p.n[lg])}</h3><ul><li>${esc(p.d[lg])}</li><li>${esc(w.fl)}, ${p.trips} ${esc(p.trips>1?w.trips:w.trip)}</li><li>${esc(w.ho)}, ${p.nights} ${esc(w.n)}</li><li>${esc(w.tf)}</li></ul><div class="pr"><div class="big">${esc(w.from)} ${fmt(cost(p,0,"bg")+travel(p))} €</div><div class="sm">${esc(w.insw)} ${fmt(cost(p,0,"ch"))} €</div></div><button type="button" class="btn ${p.hot?"pri":"sec"}" data-pk="${i}">${esc(w.pick)}</button></div>`).join("");
+$("rows").innerHTML=P.map(p=>`<div class="pc"><span class="pct">−${Math.round(100*(1-p.bg/p.ch))} %</span><h3>${esc(p.n[lg])}</h3><div class="sm">${esc(w.inbg)}</div><div class="big">${esc(w.from)} ${fmt(p.bg)} €</div><div class="chl"><span>${esc(w.ch)}</span><s>${esc(w.ca)} ${fmt(p.ch)} €</s></div></div>`).join("");
+$("pks").innerHTML=PK.map((p,i)=>`<div class="pk${p.hot?" hot":""}">${p.hot?`<span class="tag">${esc(w.hot)}</span>`:""}<h3>${esc(p.n[lg])}</h3><ul><li>${esc(p.d[lg])}</li><li>${esc(w.fl)}, ${p.trips} ${esc(p.trips>1?w.trips:w.trip)}</li><li>${esc(w.ho)}, ${p.nights} ${esc(w.n)}</li><li>${esc(w.tf)}</li></ul><div class="pr"><div class="big">${esc(w.from)} ${fmt(cost(p,"bg")+travel(p))} €</div><div class="sm">${esc(w.insw)} ${fmt(cost(p,"ch"))} €</div></div><button type="button" class="btn ${p.hot?"pri":"sec"}" data-pk="${i}">${esc(w.pick)}</button></div>`).join("");
 $("exs").innerHTML=EX.map(x=>`<div class="ex"><b>${esc(x.n[lg])}</b><span>${esc(x.d[lg])}</span><span class="p">${fmt(x.p)} € ${esc(w.pp)}</span></div>`).join("");
 $("steps").innerHTML=S.map((s,i)=>`<div class="step"><div class="k">${i+1}</div><h3>${esc(s[lg][0])}</h3><p>${esc(s[lg][1])}</p></div>`).join("");
-$("svcs").innerHTML=V.map(v=>`<div class="svc"><h3>${esc(v[lg][0])}</h3><p>${esc(v[lg][1])}</p></div>`).join("");
+$("svcs").innerHTML=SV.map(v=>`<div class="svc"><h3>${esc(v[lg][0])}</h3><p>${esc(v[lg][1])}</p></div>`).join("");
 $("faqs").innerHTML=Q.map(q=>`<details><summary>${esc(q[lg][0])}</summary><p>${esc(q[lg][1])}</p></details>`).join("");
 const keep=id=>[...document.querySelectorAll(`#${id} input`)].map(x=>x.checked);
 const ks=keep("o-svc"),ke=keep("o-ex");
